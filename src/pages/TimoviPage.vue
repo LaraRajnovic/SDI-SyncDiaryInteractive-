@@ -1,21 +1,21 @@
 <template>
   <q-page padding>
     <div class="q-pa-md row items-start q-gutter-md">
-      <q-card class="my-card bg-secondary text-white" v-for="item in timovi" :key="item">
-        <q-card-section> <!-- Dodati v-for-->
-          <div class="text-h6">{{ item.naziv }}</div>
-          <div class="text-subtitle2">{{ item.opis }}</div>
-          <div class="text-subtitle3">{{ item.datum_osnivanja }}</div>
-        </q-card-section>
+      <q-card class="my-card bg-secondary text-white" v-for="item in tim" :key="item">
         <q-card-section>
-          {{ lorem }}
+          <div class="text-h6">{{ item.Naziv }}</div>
+          <div class="text-subtitle2">{{ item.Opis }}</div>
+          <div class="text-subtitle3">{{ item.Datum_osnivanja }}</div>
+        </q-card-section>
+
+        <q-card-section>
         </q-card-section>
 
         <q-separator dark />
 
         <q-card-actions>
-          <q-btn flat>Action 1</q-btn>
-          <q-btn flat>Action 2</q-btn>
+          <q-btn flat @click="OtvoriTim(item)">Uredi tim</q-btn>
+          <q-btn flat @click="IzbrisiTim(item)">Izbriši tim</q-btn>
         </q-card-actions>
       </q-card>
     </div>
@@ -23,21 +23,35 @@
 </template>
 
 <script setup>
-//
-const timovi = [{
-  naziv: 'SDI',
-  opis: 'Opis tima',
-  datum_osnivanja: '26.11.2026',
-},
-{
-  naziv: 'Tim2',
-  opis: 'Opis tima2',
-  datum_osnivanja: '26.11.2026',
-},
-{
-  naziv: 'Tim3',
-  opis: 'Opis tima3',
-  datum_osnivanja: '26.11.2026',
-},
-]
+import {ref, onMounted} from 'vue'
+import { useRouter } from 'vue-router'
+
+const tim = ref([])
+const router = useRouter()
+
+async function UcitajTimove() {
+  const response = await fetch("api/timovi", {method: "GET"})
+  const data = await response.json()
+  tim.value = data
+  
+  console.log(data)
+}
+
+function OtvoriTim(i) {
+  router.push({
+    path: `/tim/${i.Sifra_tima}`,
+  })
+}
+
+async function IzbrisiTim(i) {
+  const response = await fetch(`/api/timovi/${i.Sifra_tima}`, {method: "DELETE"})
+  const data = await response.json()
+
+  console.log(data)
+  UcitajTimove()
+}
+
+onMounted(() => {
+  UcitajTimove()
+})
 </script>
