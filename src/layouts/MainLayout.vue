@@ -43,7 +43,7 @@ const linksList = [
   {
     label: 'Početna stranica',
     icon: 'home',
-    link: ''
+    link: '/'
   },
   {
     label: 'Aktivnost',

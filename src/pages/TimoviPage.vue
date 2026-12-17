@@ -1,6 +1,7 @@
 <template>
   <q-page padding>
     <div class="q-pa-md row items-start q-gutter-md">
+      <h4 v-if="tekstGreske">{{ tekstGreske }}</h4>
       <q-card class="my-card bg-secondary text-white" v-for="item in tim" :key="item">
         <q-card-section>
           <div class="text-h6">{{ item.Naziv }}</div>
@@ -28,13 +29,20 @@ import { useRouter } from 'vue-router'
 
 const tim = ref([])
 const router = useRouter()
+const tekstGreske = ref('')
 
 async function UcitajTimove() {
+  try {
+
   const response = await fetch("api/timovi", {method: "GET"})
   const data = await response.json()
   tim.value = data
   
   console.log(data)
+  } catch (error) {
+    console.log("Greška servera", error)
+    tekstGreske.value = "Pokreni server ../backend/index.cjs za dohvat podataka!"
+  }
 }
 
 function OtvoriTim(i) {
@@ -48,7 +56,7 @@ async function IzbrisiTim(i) {
   const data = await response.json()
 
   console.log(data)
-  UcitajTimove()
+  UcitajTimove() //Refresha timove
 }
 
 onMounted(() => {

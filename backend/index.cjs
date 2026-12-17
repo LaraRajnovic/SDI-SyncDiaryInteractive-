@@ -10,6 +10,7 @@ const options = {
     origin: '*',
 };
 app.use(cors(options));
+app.use(express.json())
 
 // Parser za JSON podatke
 app.use(bodyParser.json());
@@ -51,7 +52,8 @@ app.get("/tim/:id", (req, res) => {
 });
 
 //Uredi tim
-app.put("/timovi/:id", (req, res) => {
+
+app.put("/tim/:id", (req, res) => {
   const id = req.params.id
   const data = req.body
   update = [data.Naziv, data.Opis, id]
@@ -104,10 +106,6 @@ app.post("/api/unos_knjige", (request, response) => {
     if (error) throw error;
     response.send(results);
   });
-});
-
-app.listen(port, () => {
-    console.log("Server running at port: " + port);
 });
 
 //Zadatak 1
@@ -201,3 +199,7 @@ app.post("/api/zadatak10", (request, response) => {
 });
 
 */
+
+app.listen(port, () => {
+  console.log("Server running at port: " + port);
+});
