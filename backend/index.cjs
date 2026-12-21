@@ -12,9 +12,6 @@ const options = {
 app.use(cors(options));
 app.use(express.json())
 
-// Parser za JSON podatke
-app.use(bodyParser.json());
-
 // Parser za podatke iz formi
 app.use(bodyParser.urlencoded({ extended: true }));
 
@@ -26,14 +23,12 @@ const connection = mysql.createConnection({
     database: "rda_sdi1",
   });
   
-app.use(express.urlencoded({ extended: true }));
-  
 connection.connect(function(err) {
     if (err) throw err;
     console.log("Connected!");
   });
 
-/* ---------------------- API zahtjevi ------------------------- */
+/* ---------------------- TIM ------------------------- */
 //Ucitaj sve timove
 app.get("/timovi/", (req, res) => {
   connection.query("SELECT * FROM Tim", (error, results) => {
@@ -52,11 +47,10 @@ app.get("/tim/:id", (req, res) => {
 });
 
 //Uredi tim
-
 app.put("/tim/:id", (req, res) => {
   const id = req.params.id
   const data = req.body
-  update = [data.Naziv, data.Opis, id]
+  const update = [data.Naziv, data.Opis, id]
   connection.query("UPDATE Tim SET Naziv = ?, Opis = ? WHERE Sifra_tima = ?", update, (error, results) => {
     if (error) throw error;
     res.send(results);
@@ -73,6 +67,15 @@ app.delete("/timovi/:id", (req, res) => {
   });
 });
 
+//Novi tim
+app.post("/tim/novi", (req, res) => {
+  const data = req.body
+  const tim = [data.Sifra_tima, data.Naziv, data.Opis]
+  connection.query("INSERT INTO Tim (Sifra_tima, Naziv, Opis, Datum_osnivanja) VALUES (?, ?, ?, NOW())", tim, (error, results) => {
+    if(error) throw error;
+    res.send(results);
+  });
+});
 // ---------------------- STARO s VJEZBI ---------------------------\\
 /*
 app.get("/api/knjige", (req, res) => {
