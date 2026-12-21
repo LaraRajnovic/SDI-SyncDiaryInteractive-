@@ -20,6 +20,9 @@
         </q-card-actions>
       </q-card>
     </div>
+    <div class="q-pa-md">
+    <q-btn @click="NoviTim">Novi tim</q-btn>
+    </div>
   </q-page>
 </template>
 
@@ -57,6 +60,12 @@ async function IzbrisiTim(i) {
 
   console.log(data)
   UcitajTimove() //Refresha timove
+}
+
+function NoviTim(i){
+  router.push({
+    path: "/tim/novi",
+  })
 }
 
 onMounted(() => {

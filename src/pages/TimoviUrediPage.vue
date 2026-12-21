@@ -14,15 +14,19 @@
         </q-field>
       </div> 
     </div>
+    <div class="q-gutter-md">
     <q-btn @click="spremiTim">Spremi</q-btn>
+    <q-btn @click="natrag">Natrag</q-btn>
+    </div>
   </q-page>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
 const route = useRoute()
+const router = useRouter()
 const tim = ref('')
 
 async function UcitajTim() {
@@ -34,18 +38,26 @@ async function UcitajTim() {
 
 async function spremiTim() {
   const id = route.params.id
-  const body = {
-    Naziv: tim.value.Naziv,
-    Opis: tim.value.Opis,
-  }
-
-  const response = await fetch(`api/tim/${id}`, { method: "PUT",
-  headers: {"Content-Type":"application/json"}, body: JSON.stringify(body)
-})
-  const data = await response.text()
-
+  const response = await fetch(`api/tim/${id}`, {
+    method: "PUT",
+    body: JSON.stringify({
+      Naziv: tim.value.Naziv,
+      Opis: tim.value.Opis,
+    }),
+    headers: {
+      "Content-type": "application/json"
+    }
+  })
+  const data = await response.json()
   console.log(data)
-  UcitajTim()
+
+  natrag()
+}
+
+function natrag(){
+  router.push({
+    path: "/timovi"
+  })
 }
 
 onMounted(() => {

@@ -10,6 +10,7 @@ const routes = [
       { path: 'poruka', component: () => import('@/pages/PorukaPage.vue') },
       { path: 'timovi', component: () => import('@/pages/TimoviPage.vue') },
       { path: 'tim/:id', component: () => import('@/pages/TimoviUrediPage.vue') },
+      { path: 'tim/novi', component: () => import('@/pages/TimoviNoviPage.vue') },
     ]
   },
 
